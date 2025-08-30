@@ -1,0 +1,25 @@
+ul {
+  list-style: none;
+}
+
+.postsContainer {
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 60px;
+  display: flex;
+}
+
+.post {
+  border: 2px solid #000;
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.comment {
+  border: 2px solid #000;
+  border-radius: 15px;
+  margin-bottom: 10px;
+  padding: 3px;
+}
+/*# sourceMappingURL=blog-hm.2cdaf7bc.css.map */
