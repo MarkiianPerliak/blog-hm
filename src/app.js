@@ -4,6 +4,7 @@ const form = document.getElementById("createPostForm")
 const modal = document.querySelector(".modal")
 const backdrop = document.querySelector(".backdrop")
 const closeBtn = document.querySelector(".close-modal")
+const modalForm = document.querySelector(".modal-form")
 
 // END
 
@@ -46,7 +47,7 @@ async function createPost(post) {
 
 // Оновлення поста
 
-async function updatePost(id, object) {
+async function updatePost(object, id) {
 const options = {
         method: "PUT",
         body: JSON.stringify(object),
@@ -95,7 +96,7 @@ async function createComment(postId, comment) {
 
 function renderPosts(posts) {
     const posthMap = posts.map(post => {
-        const commentsHtml = post.comments.map(comment => {
+        const commentsHtml = (post.comments || []).map(comment => {
             const htmlComment = `
             <li class="comment">${comment}</li>
             `
@@ -144,16 +145,20 @@ ${commentsHtml}
 
 form.addEventListener("submit", (event) => {
     event.preventDefault()
+    // container.innerHTML = "";
     const title = event.target.elements.title.value;
     const content = event.target.elements.content.value;
     const object = {
         "headline": `${title}`,
-        "content": `${content}`,
+        "insideText": `${content}`,
             "comments": [
 
             ]
     }
     createPost(object)
+                    // setTimeout(() => {
+                    //     getPosts().then((result) => result.json()).then((resultdata) => renderPosts(resultdata))
+                    // }, 5)
 })
 
 // Обробник події для редагування поста
@@ -178,8 +183,12 @@ async function startApp() {
         const updatebtns = document.querySelectorAll(".editPostButton")
         deletebtns.forEach(button => {
             button.addEventListener("click", (event) => {
+                // container.innerHTML = "";
                 const theid = button.parentElement.querySelector(".id").textContent;
                 deletePost(theid)
+                    // setTimeout(() => {
+                    //     getPosts().then((result) => result.json()).then((resultdata) => renderPosts(resultdata))
+                    // }, 5)
             })
         })
         updatebtns.forEach(button => {
@@ -187,14 +196,20 @@ async function startApp() {
                 backdrop.classList.remove("hidden")
                 modalForm.addEventListener("submit", (event) => {
                     event.preventDefault()
+                    // container.innerHTML = "";
+                    backdrop.classList.add("hidden")
                     const theid = button.parentElement.querySelector(".id").textContent;
                     const title = event.target.elements.title.value;
                     const content = event.target.elements.content.value;
+                    console.log(content)
                     const object = {
                         "headline": `${title}`,
                         "insideText": `${content}`
                     }
                     updatePost(object, theid)
+                    // setTimeout(() => {
+                    //     getPosts().then((result) => result.json()).then((resultdata) => renderPosts(resultdata))
+                    // }, 5)
                 })
             })
         })
