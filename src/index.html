@@ -11,15 +11,34 @@
 
 <form id="createPostForm">
 
-<input type="text" id="titleInput" placeholder="Заголовок" required>
+<input name="title" type="text" id="titleInput" placeholder="Заголовок" required>
 
-<textarea id="contentInput" placeholder="Зміст" required></textarea>
+<textarea name="content" id="contentInput" placeholder="Зміст" required></textarea>
 
 <button type="submit">Створити пост</button>
 
 </form>
 
 <ul class="postsContainer"></ul>
+
+<div class="backdrop backdrop-styles hidden">
+        <div class="modal modal-styles">
+            <button class="close-modal close-modal-styles">X</button>
+            <form class="input-list modal-form">
+
+                <div class="flexitem">
+                    <input name="title" placeholder="Name" type="text" class="title">
+                </div>
+
+                <div class="flexitem">
+                    <input name="content" placeholder="Email" type="text" class="content">
+                </div>
+
+            </form>
+
+
+        </div>
+    </div>
 
 <script type="module" src="./app.js"></script>
 </body>

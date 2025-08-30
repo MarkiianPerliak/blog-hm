@@ -1,34 +1,34 @@
 {
-    "posts": [
-        {
-            "id": "1",
-            "headline": "Hi",
-            "insideText": "hello",
-            "comments": [
-                "Wsp",
-                "Sup",
-                "Yo"
-            ]
-        },
-        {
-            "id": "2",
-            "headline": "hru",
-            "insideText": "how are you",
-            "comments": [
-                "Good",
-                "Nice wbu",
-                "Perfect"
-            ]
-        },
-        {
-            "id": "3",
-            "headline": "good",
-            "insideText": "nice",
-            "comments": [
-                "Yessir",
-                "yea",
-                "fr"
-            ]
-        }
-    ]
+  "posts": [
+    {
+      "id": "1",
+      "headline": "Hi",
+      "insideText": "hello",
+      "comments": [
+        "Wsp",
+        "Sup",
+        "Yo"
+      ]
+    },
+    {
+      "id": "2",
+      "headline": "hru",
+      "insideText": "how are you",
+      "comments": [
+        "Good",
+        "Nice wbu",
+        "Perfect"
+      ]
+    },
+    {
+      "id": "3",
+      "headline": "good",
+      "insideText": "nice",
+      "comments": [
+        "Yessir",
+        "yea",
+        "fr"
+      ]
+    }
+  ]
 }

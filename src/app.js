@@ -1,6 +1,17 @@
 // HTML CLASSES:
 const container = document.querySelector(".postsContainer")
+const form = document.getElementById("createPostForm")
+const modal = document.querySelector(".modal")
+const backdrop = document.querySelector(".backdrop")
+const closeBtn = document.querySelector(".close-modal")
 
+// END
+
+closeBtn.addEventListener("click", (event) => {
+    backdrop.classList.add("hidden")
+    document.querySelector(".title").value = "";
+    document.querySelector(".content").value = "";
+})
 // Отримання списку постів
 
 async function getPosts() {
@@ -83,7 +94,6 @@ async function createComment(postId, comment) {
 // Оновлення відображення постів на сторінці
 
 function renderPosts(posts) {
-    console.log(posts)
     const posthMap = posts.map(post => {
         const commentsHtml = post.comments.map(comment => {
             const htmlComment = `
@@ -93,7 +103,7 @@ function renderPosts(posts) {
         }).join(``)
         const html = `
         <li class="post">
-
+<p class="id">${post.id}</p>
 <h2 class="headline">${post.headline}</h2>
 
 <p class="insideText">${post.insideText}</p>
@@ -132,7 +142,19 @@ ${commentsHtml}
 
 // Обробник події для створення поста
 
-// document.getElementById('createPostForm').addEventListener('submit', cb);
+form.addEventListener("submit", (event) => {
+    event.preventDefault()
+    const title = event.target.elements.title.value;
+    const content = event.target.elements.content.value;
+    const object = {
+        "headline": `${title}`,
+        "content": `${content}`,
+            "comments": [
+
+            ]
+    }
+    createPost(object)
+})
 
 // Обробник події для редагування поста
 
@@ -140,7 +162,7 @@ ${commentsHtml}
 
 // Обробник події для видалення поста
 
-// document.addEventListener('click', cb);
+
 
 // Обробник події для додавання коментаря
 
@@ -150,7 +172,33 @@ ${commentsHtml}
 
 async function startApp() {
 
-    const posts = await getPosts().then((result) => result.json()).then((resultdata) => renderPosts(resultdata));
+    const posts = await getPosts().then((result) => result.json()).then((resultdata) => {
+                renderPosts(resultdata)
+        const deletebtns = document.querySelectorAll(".deletePostButton")
+        const updatebtns = document.querySelectorAll(".editPostButton")
+        deletebtns.forEach(button => {
+            button.addEventListener("click", (event) => {
+                const theid = button.parentElement.querySelector(".id").textContent;
+                deletePost(theid)
+            })
+        })
+        updatebtns.forEach(button => {
+            button.addEventListener("click", (event) => {
+                backdrop.classList.remove("hidden")
+                modalForm.addEventListener("submit", (event) => {
+                    event.preventDefault()
+                    const theid = button.parentElement.querySelector(".id").textContent;
+                    const title = event.target.elements.title.value;
+                    const content = event.target.elements.content.value;
+                    const object = {
+                        "headline": `${title}`,
+                        "insideText": `${content}`
+                    }
+                    updatePost(object, theid)
+                })
+            })
+        })
+    });
     renderPosts(posts)
 }
 
