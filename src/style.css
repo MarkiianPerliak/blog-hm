@@ -1,0 +1,24 @@
+ul {
+    list-style: none;
+}
+
+.postsContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 60px;
+}
+
+.post {
+    border: 2px black solid;
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.comment {
+    border: 2px black solid;
+    border-radius: 15px;
+    padding: 3px;
+    margin-bottom: 10px;
+}
